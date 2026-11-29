@@ -5,7 +5,7 @@
 - Fix: `hudu_get_company_context` (and `hudu_read` `companies.getContext`) no longer fails entirely with
   `UNAUTHORIZED` when the key lacks password access. On a 401/403 the read is repeated once with
   `asset_passwords` skipped; the other sections are returned with `skipped: ["asset_passwords"]` and
-  `unauthorized: ["asset_passwords"]` (the `hudu_resolve_any` convention). If the retry is refused too (bad
+  `unauthorized: ["asset_passwords"]` inside `context` / `result` (the `hudu_resolve_any` convention). If the retry is refused too (bad
   credential, company read refused) or the first failure is not an auth refusal (5xx, timeout), it stays an
   error. Password values are never returned; masking is unchanged. No output-schema change.
 

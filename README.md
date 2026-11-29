@@ -241,8 +241,7 @@ write policy `deleteShare` will delete any existing share, including one created
 `["asset_passwords"]` when the key cannot read credentials. The skipped list comes back empty with
 `skipped` set, and no request is made for it. Without `skip`, a 401/403 on the passwords list no longer fails
 the read: the server repeats it once with `asset_passwords` skipped and returns the rest with `skipped` and
-`unauthorized: ["asset_passwords"]` (also on `hudu_read` `companies.getContext`, where `unauthorized` sits in the
-result). A refusal on the company read itself, a 5xx or any other error stays an error. `hudu_resolve_any` returns `unauthorized` (the resources the
+`unauthorized: ["asset_passwords"]` (`unauthorized` sits inside `context`, or inside `result` on `hudu_read`). A refusal on the company read itself, a 5xx or any other error stays an error. `hudu_resolve_any` returns `unauthorized` (the resources the
 credential may not read) beside the permitted hits; it errors only when every requested resource refuses.
 
 All SDK clients keep default redaction enabled, including when `HUDU_SECRET_READS=allow`.

@@ -127,9 +127,11 @@ export function registerReadTools(server: McpServer, ctx: ToolContext): void {
           (sk) => (opts?.expand ? hudu.companies.getContext(id, { limit, expand: true, skip: sk }) : hudu.companies.getContext(id, { limit, skip: sk })),
           skip,
         );
-        const context = redactCompanyContextCredentials(raw, 'companies.getContext', config, log);
+        const redacted = redactCompanyContextCredentials(raw, 'companies.getContext', config, log);
+        // Inside `context`: the advertised output schema has no top-level slot for it.
+        const context = passwordsRefused ? { ...(redacted as object), unauthorized: ['asset_passwords'] } : redacted;
         const skipped = (raw as { skipped?: string[] }).skipped;
-        return ok(`Context for company ${id}: each sub-list bounded to ${limit}${skipped?.length ? `; skipped ${skipped.join(', ')}` : ''}${passwordsRefused ? '; asset_passwords unavailable: not permitted for this key' : ''}.`, { context, ...(skipped ? { skipped } : {}), ...(passwordsRefused ? { unauthorized: ['asset_passwords'] } : {}) });
+        return ok(`Context for company ${id}: each sub-list bounded to ${limit}${skipped?.length ? `; skipped ${skipped.join(', ')}` : ''}${passwordsRefused ? '; asset_passwords unavailable: not permitted for this key' : ''}.`, { context, ...(skipped ? { skipped } : {}) });
       } catch (err) {
         return contextErrorContent(err);
       }

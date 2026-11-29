@@ -4,6 +4,7 @@
  * reported as `unauthorized: ['asset_passwords']` (the resolve_any convention) next to the SDK's `skipped`.
  * Pairs with `src/tools/company-context-fallback.ts`.
  */
+import * as z from 'zod/v4';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { connect } from '../helpers/mcp-session.js';
 import { companyContextHudu, credentialFree, PLAINTEXT } from '../helpers/company-context-fixture.js';
@@ -28,7 +29,8 @@ describe.each(callers)('%s with passwords refused', (_name, call) => {
       expect(context.company.name).toBe('Acme');
       expect(context.assets).toEqual([]);
       expect(context.assetPasswords).toEqual([]);
-      expect(JSON.stringify(sc)).toContain('"unauthorized":["asset_passwords"]');
+      expect(context.unauthorized).toEqual(['asset_passwords']);
+      expect(sc.unauthorized).toBeUndefined();
       expect(JSON.stringify(sc)).toContain('"skipped":["asset_passwords"]');
       expect(credentialFree(sc)).toBe(true);
       await session.close();
@@ -58,6 +60,23 @@ describe.each(callers)('%s with passwords refused', (_name, call) => {
     expect(wire).not.toContain('unauthorized');
     expect(wire).not.toContain('skipped');
     expect(wire).not.toContain(PLAINTEXT);
+    await session.close();
+  });
+});
+
+describe('degraded reply against the ADVERTISED outputSchema', () => {
+  it.each([
+    ['hudu_get_company_context', { id: 1 }],
+    ['hudu_read', { operation: 'companies.getContext', input: { id: 1 } }],
+  ])('%s validates', async (tool, args) => {
+    const session = await connect(passwordsRefused(401));
+    const advertised = (await session.list()).find((t) => t.name === tool)!.outputSchema;
+    const result = await session.call(tool, args);
+    expect(result.isError).toBeUndefined();
+    const parsed = z.fromJSONSchema(advertised as never).safeParse(result.structuredContent);
+    expect(parsed.success).toBe(true);
+    // zod strips unknown keys; compare so a key the schema does not declare cannot pass silently.
+    expect(parsed.success && parsed.data).toEqual(result.structuredContent);
     await session.close();
   });
 });
