@@ -6,6 +6,7 @@ import { getCapability } from 'node-hudu/capabilities';
 import { dispatchOperation, META_TOOLS } from 'node-hudu/mcp';
 import { writeToolRegistered, assertNeverReachablePermitted, assertSecretReadPermitted, assertWritePermitted } from '../policy.js';
 import { redactCompanyContextCredentials } from './company-context-policy.js';
+import { getContextPasswordsOptional } from './company-context-fallback.js';
 import type { ToolContext } from './context.js';
 import { toolDescription } from './tool-prose.js';
 import { lossyNote, takeContentLoss } from './article-loss.js';
@@ -128,6 +129,14 @@ export function registerDispatchTools(server: McpServer, ctx: ToolContext): void
               return ok(cancelled.text, { simulated: false, operation, result: cancelled.data });
             }
             result = awaited.value;
+          } else if (operation === 'companies.getContext') {
+            // A key without password access still gets the rest of the context (see the helper).
+            const callOpts = (bag.opts ?? {}) as { skip?: ('assets' | 'articles' | 'websites' | 'asset_passwords')[] };
+            const { value, passwordsRefused } = await getContextPasswordsOptional(
+              (skip) => dispatchOperation(client, effect, operation, { ...bag, opts: { ...callOpts, ...(skip ? { skip } : {}) } }, opts),
+              callOpts.skip,
+            );
+            result = passwordsRefused && value !== null && typeof value === 'object' ? { ...(value as object), unauthorized: ['asset_passwords'] } : value;
           } else {
             result = await dispatchOperation(client, effect, operation, bag, opts);
           }

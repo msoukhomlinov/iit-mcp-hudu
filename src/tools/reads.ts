@@ -6,6 +6,7 @@ import * as z from 'zod/v4';
 import type { KnowledgeResource } from 'node-hudu';
 import { assertSecretReadPermitted } from '../policy.js';
 import { redactCompanyContextCredentials } from './company-context-policy.js';
+import { getContextPasswordsOptional } from './company-context-fallback.js';
 import { lossyNote, takeContentLoss } from './article-loss.js';
 import type { ToolContext } from './context.js';
 import { toolDescription } from './tool-prose.js';
@@ -122,12 +123,15 @@ export function registerReadTools(server: McpServer, ctx: ToolContext): void {
         // ride along in an options bag — the same shape the reference server uses.
         const limit = opts?.limit ?? DEFAULT_LIMIT;
         const skip = opts?.skip;
-        const raw = opts?.expand
-          ? await hudu.companies.getContext(id, { limit, expand: true, skip })
-          : await hudu.companies.getContext(id, { limit, skip });
-        const context = redactCompanyContextCredentials(raw, 'companies.getContext', config, log);
+        const { value: raw, passwordsRefused } = await getContextPasswordsOptional(
+          (sk) => (opts?.expand ? hudu.companies.getContext(id, { limit, expand: true, skip: sk }) : hudu.companies.getContext(id, { limit, skip: sk })),
+          skip,
+        );
+        const redacted = redactCompanyContextCredentials(raw, 'companies.getContext', config, log);
+        // Inside `context`: the advertised output schema has no top-level slot for it.
+        const context = passwordsRefused ? { ...(redacted as object), unauthorized: ['asset_passwords'] } : redacted;
         const skipped = (raw as { skipped?: string[] }).skipped;
-        return ok(`Context for company ${id}: each sub-list bounded to ${limit}${skipped?.length ? `; skipped ${skipped.join(', ')}` : ''}.`, { context, ...(skipped ? { skipped } : {}) });
+        return ok(`Context for company ${id}: each sub-list bounded to ${limit}${skipped?.length ? `; skipped ${skipped.join(', ')}` : ''}${passwordsRefused ? '; asset_passwords unavailable: not permitted for this key' : ''}.`, { context, ...(skipped ? { skipped } : {}) });
       } catch (err) {
         return contextErrorContent(err);
       }

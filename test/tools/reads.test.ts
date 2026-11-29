@@ -200,19 +200,16 @@ describe('context read failures', () => {
     }
   });
 
-  it.each([false, true])('company context reports a password-resource 401 as UNAUTHORIZED with expand=%s', async (expand) => {
-    // the accepted scope-401 wrinkle: Hudu 401s a
-    // key without password_access on asset_passwords exactly like a bad key, so this scope-only
-    // refusal is indistinguishable and is reported UNAUTHORIZED, not UNAVAILABLE.
+  it.each([false, true])('company context reports a key refused everywhere (not just on passwords) as UNAUTHORIZED with expand=%s', async (expand) => {
+    // A passwords-only refusal now degrades (company-context-passwords-optional.test.ts); a
+    // key Hudu refuses on the retry without passwords is a bad credential and stays UNAUTHORIZED.
     const session = await connect((url) => {
       const path = new URL(url).pathname;
-      if (path.endsWith('/asset_passwords')) return Response.json({ error: 'Bad credentials' }, { status: 401 });
-      if (path.endsWith('/companies/22')) return Response.json({ id: 22, name: 'Example', company_id: 22 });
+      if (path.endsWith('/asset_passwords') || path.endsWith('/companies/22')) return Response.json({ error: 'Bad credentials' }, { status: 401 });
       return Response.json([]);
     }, { HUDU_SEARCH_RESOURCES: ['articles', 'assets', 'companies', 'users', 'groups', 'websites'] });
     try {
       const result = await session.call('hudu_get_company_context', { id: 22, opts: { limit: 25, expand } });
-      expect(session.urls.some((url) => new URL(url).pathname.endsWith('/asset_passwords'))).toBe(true);
       expect(result.isError).toBe(true);
       expect(JSON.parse(result.content[0].text)).toEqual({ error: true, code: 'UNAUTHORIZED', httpStatus: 401, message: 'Bad credentials' });
     } finally {
