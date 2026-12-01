@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.12.0
+
+**Upgrading from 0.11.1:** no configuration change is required. Set
+`HUDU_REQUIRE_EXPECTED_UPDATED_AT=true` to make the stale-record guard mandatory (issue #76).
+
+- **Behaviour change:** new setting `HUDU_REQUIRE_EXPECTED_UPDATED_AT` (default `false`). When
+  `true`, a `hudu_write` update that carries no `opts.expectedUpdatedAt` is refused with the closed
+  code `EXPECTED_UPDATED_AT_REQUIRED` before any request, dry runs included. A stale value is still
+  refused with `STALE_OBJECT` and nothing is written. It covers every update whose SDK schema
+  accepts the field, plus `assets.update`. Creates, archive/unarchive and other non-update writes
+  are not affected: they have no prior revision to compare.
+- **Behaviour change:** `assets.update` honours `opts.expectedUpdatedAt`. node-hudu 0.24.3 offers no
+  guard on it and refuses the field with `CONFIG_ERROR`; the server now reads the asset (cache
+  cleared first), compares `updated_at`, refuses a mismatch with `STALE_OBJECT` before the PUT, and
+  passes the update to the SDK without the field. This runs whenever the field is sent.
+- Test: `test/tools/revision-guard.test.ts` — missing revision refused with no request (update and
+  dry run, for `companies.update`, `articles.update` and `assets.update`), stale refused without a
+  PUT, current revision applied, create unaffected, flag unset unchanged, and the `assets.update`
+  read-then-compare. The refusal and `assets.update` cases fail without the change.
+
 - Fix: `hudu_get_company_context` (and `hudu_read` `companies.getContext`) no longer fails entirely with
   `UNAUTHORIZED` when the key lacks password access. On a 401/403 the read is repeated once with
   `asset_passwords` skipped; the other sections are returned with `skipped: ["asset_passwords"]` and

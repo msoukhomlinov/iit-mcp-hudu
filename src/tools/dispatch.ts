@@ -11,6 +11,7 @@ import type { ToolContext } from './context.js';
 import { toolDescription } from './tool-prose.js';
 import { lossyNote, takeContentLoss } from './article-loss.js';
 import { summarizeArticleWrite } from './article-write-summary.js';
+import { applyServerRevisionGuard, assertRevisionPresent } from './revision-guard.js';
 import { contextErrorContent, errorContent, createResultBuilders, resolveErrorContent, searchErrorContent, unauthorizedContent, upfrontRefusal } from './results.js';
 import { INVOKE_OUTPUT } from './schemas.js';
 import { SEARCH_DEFAULT_LIMIT, awaitWithProgress, cancelledSearchContent, progressTokenOf, signalOf } from './search.js';
@@ -69,7 +70,7 @@ export function registerDispatchTools(server: McpServer, ctx: ToolContext): void
           // caller actually sent, so `meta.policyOverride.stripped` names exactly those.
           const rawOpts = (input !== undefined && typeof input.opts === 'object' && input.opts !== null ? (input.opts as { tier?: unknown; refresh?: unknown }) : {});
           const stripped = (['tier', 'refresh'] as const).filter((field) => rawOpts[field] !== undefined);
-          const bag =
+          let bag =
             searchPolicy !== undefined
               ? searchPolicy.bag
               : operation === RESOLVE_ANY_OPERATION
@@ -79,6 +80,12 @@ export function registerDispatchTools(server: McpServer, ctx: ToolContext): void
                   : operation === FETCH_MANY_OPERATION
                     ? applyFetchManyPolicyToInvoke(ctx, input ?? {})
                     : (input ?? {});
+          // Stale-record guard on updates (#76): require the revision when the deployment says so,
+          // and run the read-then-compare the SDK lacks for assets.update. Both refuse before any write.
+          if (mode === 'write') {
+            assertRevisionPresent(operation, bag, config, log);
+            bag = await applyServerRevisionGuard(client, operation, bag);
+          }
 
           // ONE implementation decides whether this call is allowed: the SDK dispatcher. It resolves
           // the exact registry key, refuses the projection's refusal class, validates the bag against
