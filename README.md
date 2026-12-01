@@ -198,6 +198,16 @@ Discovery reports deployment-policy refusals as unreachable.
 `HUDU_READ_ONLY=true` is a hard override of the write policy: no `hudu_write` / `hudu_delete` tool is
 registered and every mutation is refused, whatever `HUDU_WRITE_POLICY` and `HUDU_WRITE_ALLOW` say. Unset or
 `false` leaves `HUDU_WRITE_POLICY` in charge (default `deny`). The effective policy is logged once at boot.
+
+`HUDU_REQUIRE_EXPECTED_UPDATED_AT=true` makes the stale-record guard mandatory on `hudu_write` updates:
+an update without `opts.expectedUpdatedAt` is refused with `EXPECTED_UPDATED_AT_REQUIRED` before any
+request (dry runs included), and a stale value is refused with `STALE_OBJECT` before the PUT. It covers
+every update whose SDK schema accepts the field, plus `assets.update`: node-hudu offers no guard there,
+so the server reads the asset, compares `updated_at` and strips the field before the SDK call (this
+read-then-compare runs whenever the field is sent, flag or not). Updates of a record type without
+`updated_at` (`matchers.update`) cannot pass the guard and are effectively refused under the flag.
+Creates, archive/unarchive and other non-update writes have no prior revision to compare and are not
+affected. Unset or `false` keeps the guard opt-in per call.
 Because the two tools are not registered, a client that calls them gets the protocol-level JSON-RPC error
 `-32602` (`Tool hudu_write not found`), not a tool error envelope.
 

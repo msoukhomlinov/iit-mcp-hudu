@@ -385,6 +385,14 @@ const schema = z
      * always have asset custom-field values masked by the SDK, under every policy.
      */
     HUDU_SECRET_READS: z.enum(SECRET_READ_POLICIES).default('deny'),
+    /**
+     * `true` refuses a `hudu_write` update that carries no `opts.expectedUpdatedAt`
+     * (`EXPECTED_UPDATED_AT_REQUIRED`, no request sent, dry runs included). Applies to every update
+     * that can be guarded: those whose SDK schema accepts the field, plus `assets.update`, which this
+     * server guards itself. Unset or `false` keeps the guard opt-in per call. See
+     * `src/tools/revision-guard.ts`.
+     */
+    HUDU_REQUIRE_EXPECTED_UPDATED_AT: z.enum(['true', 'false']).optional().transform((value) => value === 'true'),
     PORT: z.coerce.number().int().positive().max(65535).default(8787),
     LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
   })

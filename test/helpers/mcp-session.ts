@@ -30,6 +30,7 @@ export const config: Config = {
   HUDU_WRITE_ALLOW: [],
   HUDU_READ_ONLY: false,
   HUDU_SECRET_READS: 'deny',
+  HUDU_REQUIRE_EXPECTED_UPDATED_AT: false,
 };
 
 export type Json = Record<string, any>;
