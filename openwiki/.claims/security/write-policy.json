@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:af6b8ce87ca9e58776c815830e87b5b438e6b2b483ec538d7b97c2701c1f730d",
+  "pageVersion": "sha256:149ab0a8a6032cfffa8fc07639865b1ee009eeb481c38a3b58b1f6938fb2e9d4",
   "claims": [
     {
       "id": "claim_cb32ab5fef0d46f79f9b28b2bb6f3c57",
@@ -17,7 +17,7 @@
       "statement": "HUDU_READ_ONLY=true is a hard override: applyReadOnly rewrites the config to policy deny with an empty allow list.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L672-L678",
+          "resource": "repo://src/config.ts#L680-L686",
           "version": "repo-lines-v1:sha256:91c80daf7139f5da28765cd266691dfb2dbea87d1442c15e124fee3bd93bc0a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTAxYjY1MDQyZmYzNmZiMzhmYWVkMWY1OWYyNzEyM2UwMGNhOWFkMzhkMDU2NzBhNmZiZWFlNjQ5NDNiMzBlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdmMzQxMWVlMjAwMGRhYWIzY2UxNDc0NTEyYWZlMGIwMzZlODkwNWU1YmIzNDQxZjE5ODI5OGNhNzEwMDZlMSJ9"
         }
       ]
@@ -31,7 +31,7 @@
           "version": "repo-lines-v1:sha256:67426b46160ce812bb1b6aaf0919373abf825b8e0ffacd916b6f4fcea219ca65:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI5MDMzNWE2MTMwODM0YjliYTU4OTQ0NDY5NmIwMDg0MGYyZGY1OWUxNDRiNzMyMWEyNmEwMTc0YmVkZjhmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNlNTAxNmYyYjI2N2ZjZWJmOWQ0YmQ2Y2JhN2I5YTY2OTNjNDcxMWMyODFjYjExZTNkMTRlMmY3ZWZkZDRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMyZTRiNDBiYjVkODI0N2RkNzYwYzI4ZWIwN2VkOWMzZTQwZmI0OTE1YjllY2FkYjMzNmMwYTZmYmEzZjg0YSJ9"
         },
         {
-          "resource": "repo://src/tools/dispatch.ts#L21-L24",
+          "resource": "repo://src/tools/dispatch.ts#L23-L26",
           "version": "repo-lines-v1:sha256:5faa26c8eeeed5e5be522be173bddf5e528613f8c414082d8ff0de3b38be7b0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1NTk3MGZhMDcwNmIzNjM3MDhlYjYzNjA3ZWJiOTAwYzU0NzEyMTJhZDIyZmQ1YjE2YmNmNDA2NjQ1MmE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU3NjUzNDI0MTQxMThjZDRmMGI4NTdmNTNmZjM0YmQ2YjA1NTJiNmY3OTY1ZTg3YmMxZmU2M2VjZmNjMjU4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRiMmZmZDYyYWM1NWQ5OGJkOGUyMjM0NzVjOGMzNjE5NmM5MTk2ODkyOTZjNzQzYzdiY2MzYjNkYTdlZjAxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI3MjQ5NGM0ZDE5MjUyZWI1MjZkOTA2MmRjMWM5ZmI1ODAxMTAxNWFhNjZjZDE0M2U2ZWMyYzU4YzYyNjZiZSJ9"
         }
       ]
@@ -77,7 +77,7 @@
           "version": "repo-lines-v1:sha256:24e2ba8a393085df538832a2fdea773d81cf86100c058a115abfc30bb766dc96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZTgxYjcyZmRmMjIxMjNlODM4N2YyNzMyNGE2MTk0NWI3MjhjNmZmN2Y3YWY2YzI4NDg4YmU1MWM4OGY0MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhOGJlY2Y0MWU2N2NmYTA5MjU1MDNiZmM1Zjc0ZDZiNThmOTQ2N2JlYmFkNzRiM2E2ZTRiMWU0OTE0M2M3YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5OGM4YmQzZDUwZGYyN2EzMTE5Y2MyNzI2ZDc5NzI3YTdkNzdjODVkMjU2NWM0YTFkNjE1N2E5OWJiNDdhNzQifQ"
         },
         {
-          "resource": "repo://src/tools/dispatch.ts#L50-L58",
+          "resource": "repo://src/tools/dispatch.ts#L52-L60",
           "version": "repo-lines-v1:sha256:605eecdc433644c92341016f105ac745c9a71f4a64c51dfe63d8b76ae698640f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg3OGEwN2Y1ZTcwYWEyNTU1NmVhMDBhZWRmZWE0ZGY5ZWY5OWVlODZkMjc0Mjc1ZTAzYjdlOTdiNGZjYWQ0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFlYWVhNjY5ZGQ1MTRlMjc0MzQ3NzNkMDI2MzliZmYyMzZlYWY4MWUzMGNmYjVkZTQ4ODkxYTgwMTE3MjJiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZhYWE0NTBhMGVlMjlkMmZmNTU4ZDFkOTZmZWQyOWRmYWYyYWE0OWY1YzA1NjFiMjZiZmU2ZTZhNmRlMzhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjUxNTAzMTQ0NmUxOWZlNjk1YmY0YTdiOTJhN2IwZmVkNDFjMGMyZjljMzBiYjM2ODgyMjk0MjEyYjgyNmEyMSJ9"
         }
       ]
@@ -107,14 +107,44 @@
       "statement": "After a real write/delete attempt (dry_run false and dispatched), the read client's cache is cleared in finally; dry runs do not clear it.",
       "evidence": [
         {
-          "resource": "repo://src/tools/dispatch.ts#L206-L219",
+          "resource": "repo://src/tools/dispatch.ts#L222-L235",
           "version": "repo-lines-v1:sha256:fc0fd6482defb3d459b402c1382869541512f15ac7054df12e95d7b3b1fea010:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZmNiYmRlNTQ5MjNkOWUxZjk1OTZmZGNiNTkxZjg5MWU0ZjczODhjNmU4NDNmMjFmMTdjZTFiMTBhMDUwMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YzYyZDI5MDFjYWI5OTkzYjQ1OWI3NjY3NDBlMWQ2MjBhNzE4OWRkMjFjNDE1MTkzNWFhMjk4NjgyNzg0MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkM2QzYjY5MGQ0ZGNkMjMyMDRhOTQxN2EwZGE5ZWRkYzU1MjUxNGM2NjFhMGNkMzczMDZjNTJkMjIxYzMyZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36d621946c694cb294adf6a02ba92cb1",
+      "statement": "Under HUDU_REQUIRE_EXPECTED_UPDATED_AT=true, a guardable update (SDK schema has expectedUpdatedAt, or assets.update) without a non-empty opts.expectedUpdatedAt is refused with EXPECTED_UPDATED_AT_REQUIRED before any request, dry runs included.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/revision-guard.ts#L24-L68",
+          "version": "repo-lines-v1:sha256:0f075439e454b4cf9be13e69de712e49b431394c0f2c32d66bd3d53c8bb8a0c9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNmVkZDNlNTAxNTU2ZWJjNzhmNmYyNDg2OTk0MzY2NDg1MzYzMTZiZTUzYjJkNzVhMzlkMGE3NTc4Y2NhNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMjk3YmNlOWM1ZmE1ZDgyMWMxMGY1ZDk0YTFjMDM2NWY5N2FkYjRiM2M0ODdjOTNhODc0ODkyZDMwMzcxOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyODM3ZGY3NWM4NjljZDg2ZTg2Mjk1ZGI1MjllNjk2OGIzNGJkZjQwNTYwMzQ4YmJiOTViNjQxN2YxOWZhNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_409ff38e9a7b44078d34af51fa4fa602",
+      "statement": "assets.update is guarded by the server itself: it clears the cache, reads the asset, throws StaleObjectError if updated_at differs from expectedUpdatedAt, and strips the field before the SDK call; this runs whenever the field is sent regardless of the flag.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/revision-guard.ts#L70-L99",
+          "version": "repo-lines-v1:sha256:1f8724bf3c0d066b6d730655edf591f49790a4a637cd07d4937ae740a459b719:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NGZjMGMxNzNkMWVjM2ZjNTAxZDdkZmE5Mjg1NTAxYzUyN2NmYjQ3MTI1ODNkYTNjYzM2MTgwNTY2YjRiZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4894c70ccd354ac998212f9439637c4f",
+      "statement": "The dispatcher applies the revision guard only in write mode, after input rewriting and before the SDK dispatch.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/dispatch.ts#L83-L88",
+          "version": "repo-lines-v1:sha256:e5964f879b05351ccf79023d3054490becd95ea5b54c8823a7c3ea01f56c005c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA3NDFiY2I2ZDg0N2VjNzVlNzIwZWZjMmFkMTQ5ZTZlZTcyMzM1OWVhZWJlOTI4MDY0NTE0MDk3ZWU2OTc4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgwMDVkNTcxMDZhMzYyZWIwMDBkYWYzZGE0Njc0YzgyYjUxOGZmNWEyZTJmNjdlZThlNzU3YTMzM2MyYWY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU1ODVkZWQ5ODZmOTRjZTQzZTJmNGI1OWUxZTAwZGE3ZTIxZTM4OWYzNjY0YjIwOThjMDU1NGE0NWI1NzIzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGM3NDczYTFiMGE1MTlhNmI5ODEyZjU0N2ZlZmU4MDgzNTk2YzljMzlkMTA0Mzk1M2JkY2ZlNGI0MDFmOTExMSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:09:40.208Z"
+    "at": "2026-12-04T16:20:43.367Z"
   }
 }

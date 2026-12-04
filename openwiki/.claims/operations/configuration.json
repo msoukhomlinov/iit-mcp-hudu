@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:56344840d4d7c9bd2803b050f71a1239eb4e87e83728a6e62b32570e74e6686f",
+  "pageVersion": "sha256:468c9d50e752135ec9f33c5722081df06d6357af17b82bedb0564171d6d758b1",
   "claims": [
     {
       "id": "claim_1d0bff3773244a4987057e0867d3d244",
       "statement": "loadConfig validates the environment with a zod schema and throws a ConfigError listing every problem at once, naming variables but never values; stale removed variables fail boot.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L656-L683",
+          "resource": "repo://src/config.ts#L664-L691",
           "version": "repo-lines-v1:sha256:f2612555af70123e0910d76d299a38b6399bd4ce1eafe85c69ad8251175a0bd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxN2YwMzY3M2EyMDRhYzQ4ZWMwYzVmMjMzYWY4ODMwYTQ3NmE2NDM0MTI0MDFmNThiMjc5OTlkOTg4YzU3YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzBjOWUyMTFiNGVlZDg3YTkyYjhlMWFlMGMwOTJlNmE2ZGZmYjRkZTY0OGExNzlmZTJiMDA5NmRjY2I3MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -17,12 +17,16 @@
       "statement": "Defaults: MCP_TRANSPORT stdio, HUDU_WRITE_POLICY deny, HUDU_SECRET_READS deny, PORT 8787 (1-65535), LOG_LEVEL info, HUDU_ALLOW_ANY_BASE_HOST false.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L276-L278",
-          "version": "repo-lines-v1:sha256:cb8e232fba6b4c12aabfad9626a7ee2e88b5fb54c943aceae841f44740941869:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QxZTFlMjYwYmRhNzcyZmFhOTgxNTVkMzgwOGYwOTVjOGJkMmE3ZTlhNTM2Y2I3N2I5YTQ3YzcxNDQ2MTY3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0MGMwYzBiY2RjMzU1ZmU0MTYzMTA3MTEwOWEwNmIzODI5ZGYyYzdlMmZkNDhhODBmYmJhNzJkNGViOGM3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRjODAxMzIyZDE1ZDA5NzA2YWRjNGJkYzQwMTEzNzljNGZjNzU5NTk5M2ExMjIxMDRhOGJkMjljZjE5MmUxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzllODE4MzFjYWI2OGM0MWRhOGZmOTUxOTA3ZTU3YzU5YTU0NzY1NDhhY2YwOTAyNDlmNjMzZDMyY2NhNGVkOCJ9"
+          "resource": "repo://src/config.ts#L277-L278",
+          "version": "repo-lines-v1:sha256:c1b0c94a5afc1f3724fa226e7709c7021a944b491756e86c5b43f10dc3c10f67:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyMTA2ODczYTFlNTk3YTcwOTg5N2E4MWE3MzBhNmNiYTNiYzcyYWVhNTQ4MjI5ZDUzMWJjOGU5OWY5NjRjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM0MGMwYzBiY2RjMzU1ZmU0MTYzMTA3MTEwOWEwNmIzODI5ZGYyYzdlMmZkNDhhODBmYmJhNzJkNGViOGM3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM5YzdhYmY2YTVlY2I3ZDAyOTZlMjU4OTI4ZTNlOWMxYmI3YzZiOWM1YmQwODg4ZDQyOTY2MDIzOTg1YjA0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzllODE4MzFjYWI2OGM0MWRhOGZmOTUxOTA3ZTU3YzU5YTU0NzY1NDhhY2YwOTAyNDlmNjMzZDMyY2NhNGVkOCJ9"
         },
         {
-          "resource": "repo://src/config.ts#L365-L389",
-          "version": "repo-lines-v1:sha256:2e4480a544474dcfefea8abbcfcc3069d5b711b8007924cbac4f99f803c42a37:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYWVjNzE4Mzg2ZmUyNmU4NjUwNzE0YWU5NDk2MGM3YmY4YTQ2NDRlNjExY2M0NjI2NmFlMmRhMWIyYTY3YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZGFmOWFiOTliNjY4MTliNWJmMWVjNjQ3N2E1OGQxYmQ2NWVhNTgwMmIxMmNiNzdkYWJkYzlmN2FkZThjZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZTFkZGNjZGU3ZGVkOGU5MGFkYTEyNjZiMjBlYzFiNzIzYzkyNDRiM2RlZGJlYmRiYjFjYjgwNjZlYjVlYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMWQxZWFkYmJjNWI4ODBiOWViMDM1NTkzYTE5YjhkNmYzODkzZmY4N2ZlY2VjN2M4NTUyMTYxN2VmYzBhMTUifQ"
+          "resource": "repo://src/config.ts#L365-L365",
+          "version": "repo-lines-v1:sha256:2aaec718386fe26e8650714ae94960c7bf8a4644e611cc46266ae2da1b2a67c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhZWM3MTgzODZmZTI2ZTg2NTA3MTRhZTk0OTYwYzdiZjhhNDY0NGU2MTFjYzQ2MjY2YWUyZGExYjJhNjdjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFhZWM3MTgzODZmZTI2ZTg2NTA3MTRhZTk0OTYwYzdiZjhhNDY0NGU2MTFjYzQ2MjY2YWUyZGExYjJhNjdjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVlMWRkY2NkZTdkZWQ4ZTkwYWRhMTI2NmIyMGVjMWI3MjNjOTI0NGIzZGVkYmViZGJiMWNiODA2NmViNWViOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMyOGEyNmNlNWZkYzJiYzY5MzZjYjdlNDE0NjJiYjZiZTEyMzI2NGY3ZWNmMmM4Y2YxYjQwYTJlNzRhY2E0MiJ9"
+        },
+        {
+          "resource": "repo://src/config.ts#L387-L397",
+          "version": "repo-lines-v1:sha256:68e31feb1241e433e81fee8d853b5257427646c6b3e22cc4bf004cf65665eb8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NWRhMWQwOTk3ZDVmYWU2OWNmMTFmNzliZDJmMmNlZDNhNTJlNWQxZjFhNDI0ZmU2ZDJmMDhmNDg1YjQ5ZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZGFmOWFiOTliNjY4MTliNWJmMWVjNjQ3N2E1OGQxYmQ2NWVhNTgwMmIxMmNiNzdkYWJkYzlmN2FkZThjZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzYyNTQ3ODc0ZWEyNjY2NTUyNDRmMDdjYTlhM2Y5OWRmMjRiYjRlMzY0NzY0MTc2NzZlMzc4MzcyY2UyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMWQxZWFkYmJjNWI4ODBiOWViMDM1NTkzYTE5YjhkNmYzODkzZmY4N2ZlY2VjN2M4NTUyMTYxN2VmYzBhMTUifQ"
         }
       ]
     },
@@ -45,7 +49,7 @@
       "statement": "Boot refuses stdio without HUDU_API_KEY and HUDU_BASE_URL, and http without any of HUDU_ALLOWED_BASE_HOSTS, HUDU_BASE_URL or HUDU_ALLOW_ANY_BASE_HOST=true.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L392-L434",
+          "resource": "repo://src/config.ts#L400-L442",
           "version": "repo-lines-v1:sha256:189af0194f21f5b6945ea93307975808b3e7f252f66b0155f37d5578714becfe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzODdjYWQyNTIxYTgwMjc2YTMwNmE1MTE5ZjFjZjUyOGE5ZDIzOTcyYTllZjJiYmJhNGMyZjExODhmNzgwMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZmYwMzk0MzA3Y2IyNjI4MmU2NTViMjQ5YTJiODU5MmZkZmI3Y2RjN2MwNmQ5YTNhNDYwNWYwOTRkODhhNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZDk5NDVkMjNjZTUyMjU5OTY3OTJmZjNjNDk4YmQ5ODBjNjE3YTZlMGU5ZGE2MWMxMDYwOTJmNzViNjExM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViODA4NTdiMWRhNmNlODk0NTZlZTNmMjAwMDdiNzQxYTM2ZGQ1M2RmNDQ0ZWYyMWI0M2QxZmQwYzdlZWMxZTcifQ"
         }
       ]
@@ -55,7 +59,7 @@
       "statement": "Typesense configuration is refused unless URL and key are set together, the SDK build supports operations.probeBodySearch, the URL is a credential-free origin, and the two collections differ; tier policy typesense requires the URL.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L483-L562",
+          "resource": "repo://src/config.ts#L491-L570",
           "version": "repo-lines-v1:sha256:4a4730270badd74e33e43895c457741fb4fe838a9de565673459f22d2f02e881:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzODk1NmU0ZDEzZGU5Zjc5NWExNjVhOTQ1MzgzYjMwMjYzNTY5MmE4MzE4YWYwYjE2ZGY2MDE1ZGExN2UzOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzZDUwYzRkOTM1YmQwMGMyMGRkMmFhYzFjYjgzMDQ5MTk3MWZhMGU1Nzc1MDU2MWViYjNlM2M4OGVjOTNiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzMTU0YjVmYmNhYmUyNjEzMDdhMTY5YjUwMmU0YjVlYzY4YzlmNWVmNmQwYjhjZGRjNTEzNjZkZmYyMDg5YzQifQ"
         }
       ]
@@ -65,11 +69,11 @@
       "statement": "Under allow_list, HUDU_WRITE_ALLOW must be non-empty and every key must be a known write operation, otherwise boot fails; HUDU_READ_ONLY=true forces deny and an empty allow list.",
       "evidence": [
         {
-          "resource": "repo://src/config.ts#L564-L604",
+          "resource": "repo://src/config.ts#L572-L612",
           "version": "repo-lines-v1:sha256:e1bdb3e39640ba4ca27491c2fe84cc352bba45d2168118570ed83cb7fb16b387:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYTlkYzFjYzhjNmRhODJkNzJmMjRiYzQ5N2QzNWRhZTcyZWM4YTQ3ODQ3NThjNDMzZmM0ZjFlYjgxNTZjMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNjNiZjJlNzlmMDBjMDliZmUwNGExMzVkZmRjNmY4NTk1ZjUyODU2MmIzMWFlNDIzY2ZkN2MxNGI2MDlhNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZDkwYTFlZDU2Mjg5NzlhMDdmNDVmM2VkN2M1Y2JkZmI5NWM4MGRiMjRlZWYyZjMzMmI0N2Y1YmE0ODIwMGUifQ"
         },
         {
-          "resource": "repo://src/config.ts#L671-L678",
+          "resource": "repo://src/config.ts#L679-L686",
           "version": "repo-lines-v1:sha256:dc526d800bf9d7315440589541a42e5cd4b8ed87e4d81a87215c6fc1d6a17b5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYwNTcyYjAyNzgwYjFjN2Y0ZDU2ZWFmN2YzMGY0YTk0MjQxMGVjMzhkOTk4NzhhMGNjZDM5NmY0OTg5Njg0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdmMzQxMWVlMjAwMGRhYWIzY2UxNDc0NTEyYWZlMGIwMzZlODkwNWU1YmIzNDQxZjE5ODI5OGNhNzEwMDZlMSJ9"
         }
       ]
@@ -87,10 +91,20 @@
           "version": "repo-lines-v1:sha256:7add999e2443cd017fd547e133fc5deedfa9121c7efd7c9671c952ad37e678e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Nzg2ZDRjMWJmYzhkNWIwMjkxNzkyYTc1ZWUyNDI4YzI0MTljOTEyYzg3YWFiNjFhY2NjMWI4NzA0Zjk2NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NTdiNzZjYzczZTM4NjY4ZjVmYzczYTY5ZWIxNzIyZmM0OTg5NzkwMDVjMWQwMmMxNTY4MDgyOGNjNWU1ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZGYxZmFhZDk4MzMzM2VhYzM4YTQwYjIzZmEzMjEwY2NmMzcwZDcyMzgzODY3ODQ3MTRiMDhiNGZmOTkyYWYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_59a8de0d47dd47c5a44fd56bb8a8edb9",
+      "statement": "HUDU_REQUIRE_EXPECTED_UPDATED_AT is an optional 'true'/'false' flag that is off unless set to 'true'.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.ts#L388-L395",
+          "version": "repo-lines-v1:sha256:6064b165046d97bda2dc0ff58243d110d2787cd068f68a1a9db2f2b28b0c51b2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzljYmJjNjU0NjlkYjFjYTI4NDJlZmQ5N2RmN2VlMmNlNmNjMTU3MTQ4MmQwMWExOGI3OTBhMTBjN2M1MTBmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkzMGUxMmE4ZDFjODc0YzBlNjM2MDIwMDM2ZWM0OTc2NmQzYTM2MWNiNjQ3ZGVlNGVjNWRlN2M5Yjk1NTk3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQxN2FjYWRiMTFlYmNjMmUwZTYzYzc1OGU5MTE5YzFmMzE1ZmNmNDI1OTdmZGYxYzVlMjA1ODM5ZmIzMDk3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2UxY2VlNDkxZDdjZTUzMjZkZWFjN2ExN2FkODY5MWZmYmE5NGJjMWVjMzMwNzNiMTQ1OTNkNDJmYmFiM2IyYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:09:40.208Z"
+    "at": "2026-12-04T16:20:43.367Z"
   }
 }

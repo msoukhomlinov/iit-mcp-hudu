@@ -5,10 +5,12 @@ description: The MCP tools the server registers, how the read/write/delete dispa
 tags: [tools, dispatch, mcp, results]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T00:09:40.208Z
+    at: 2026-12-04T16:20:43.367Z
 sources:
   - id: openwiki-source-0c06ba72fda063f5dcf60aa5
     resource: repo://src/tools/article-loss.ts
+  - id: openwiki-source-79ee989ff6ea24dde278ea9a
+    resource: repo://src/tools/company-context-fallback.ts
   - id: openwiki-source-9a2d17e676ec16ff1706784b
     resource: repo://src/tools/dispatch.ts
   - id: openwiki-source-722f049c5a27442f7f8bea5a
@@ -17,13 +19,15 @@ sources:
     resource: repo://src/tools/lists.ts
   - id: openwiki-source-4872d52b3548bd8beadf8680
     resource: repo://src/tools/meta.ts
+  - id: openwiki-source-bc8b85cdbafcabeeecb000a9
+    resource: repo://src/tools/reads.ts
   - id: openwiki-source-dcd8ff5bada8039faa1aafbe
     resource: repo://src/tools/renamed.ts
   - id: openwiki-source-80c29767ea7514834bb81288
     resource: repo://src/tools/result-urls.ts
   - id: openwiki-source-da6bf1bc1c6d1b4ea2e5ed68
     resource: repo://src/tools/slim.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:09:40.208Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T16:20:43.367Z" }
 ---
 
 # Tool surface and dispatch
@@ -43,7 +47,7 @@ Tools are registered per serving unit by `registerTools` (see [architecture over
 For each call the handler in `dispatch.ts`:
 
 1. Asserts write policy, secret-read policy and the "never reachable" set (`assertWritePermitted`, `assertSecretReadPermitted`, `assertNeverReachablePermitted`). These refuse before any request.
-2. Rewrites the input for read-edge operations: search-knowledge, resolve-any, search-across and fetch-many each get a policy-applied input bag.
+2. Rewrites the input for read-edge operations: search-knowledge, resolve-any, search-across and fetch-many each get a policy-applied input bag. In write mode only, the stale-record revision guard then runs on the bag before anything is sent; its rules are owned by [write policy](../security/write-policy.md).
 3. Calls the SDK's `dispatchOperation(client, effect, operation, bag, opts)` with `contentFormat: 'markdown'`; `dryRun` and `confirm` are forwarded only when present. The SDK is the single authority for validation, forcing a dry run first on writes, and requiring `confirm` for destructive operations.
 4. Post-processes: strips SDK `content_loss` from Markdown article reads into `markdown_lossy` fields (`src/tools/article-loss.ts`; the recovery hint points to `hudu_fetch_many` for the stored HTML), redacts credential fields from `companies.getContext`, sanitises search failure/index metadata, converts an all-resources-401 search into an unauthorized error, and summarises committed (non-dry-run) article writes instead of echoing the record (`article-write-summary.ts`).
 5. In `finally`, after a real write/delete attempt (`dry_run === false` and the SDK call was reached), calls `clearCache()` on the read client.
@@ -56,7 +60,7 @@ Errors are mapped by `errorContent` and variants (`searchErrorContent`, `resolve
 
 ## `hudu_list`
 
-Lists `companies`, `articles`, `assets` or `asset_layouts` one page at a time (`src/tools/lists.ts`). Input is a strict object: `resource`, `page`, optional `page_size`, `expand`, and a closed per-resource `filters` map; unknown filters are refused naming the accepted ones. Page size is capped by `MAX_LIMIT` with `DEFAULT_LIMIT` as default (constants in `src/tools/schemas.ts`), and a larger value is refused, never clamped. `asset_layouts` accepts no `page_size` because the vendor ignores it; its `has_more` is conservative. Searchable resources are subject to the `HUDU_SEARCH_RESOURCES` scope; asset layouts are not. Without `expand`, rows are compacted per resource. Old names `hudu_list_companies`, `hudu_list_articles`, `hudu_list_assets`, `hudu_list_asset_layouts` are answered by `src/tools/renamed.ts` with an error pointing to `hudu_list`; they are never listed.
+Lists `companies`, `articles`, `assets` or `asset_layouts` one page at a time (`src/tools/lists.ts`). Input is a strict object: `resource`, `page`, optional `page_size`, `expand`, and a closed per-resource `filters` map; unknown filters are refused naming the accepted ones. Page size is capped by `MAX_LIMIT` with `DEFAULT_LIMIT` as default (constants in `src/tools/schemas.ts`), and a larger value is refused, never clamped. `asset_layouts` accepts no `page_size` (passing one is refused, because the vendor ignores it); its page is returned whole, with no client-side row cap, and `has_more` is the SDK page's `hasMore`. Searchable resources are subject to the `HUDU_SEARCH_RESOURCES` scope; asset layouts are not. Without `expand`, rows are compacted per resource. Old names `hudu_list_companies`, `hudu_list_articles`, `hudu_list_assets`, `hudu_list_asset_layouts` are answered by `src/tools/renamed.ts` with an error pointing to `hudu_list`; they are never listed.
 
 ## `hudu_fetch_many`
 
@@ -67,4 +71,5 @@ Fetches up to 20 records across mixed resources in one call; the item is exactly
 - Every success goes through `ok(...)`, which returns text plus `structuredContent`, with root-relative URL fields (a fixed set such as `url`, `full_url`, `share_url`) rewritten to absolute URLs on the request's Hudu origin (`result-urls.ts`); unsafe or non-root-relative values are left alone.
 - `runWithCredentialShapeView` stores, per serving unit in an `AsyncLocalStorage`, the value-free anomaly list of the credentials presented, so `errorContent` can enrich auth failures (see [auth and base hosts](../security/auth-and-base-hosts.md)).
 - `slim.ts` strips `$schema` and safe-integer `minimum`/`maximum` bounds from every served schema by proxying the standard-schema JSON converter, leaving validation untouched.
+- Company context reads survive a key without password access (`src/tools/company-context-fallback.ts`). If `companies.getContext` is refused with an auth failure code (or an `UnauthorizedError`), the read is repeated once with `asset_passwords` added to `skip`; if the retry succeeds the result carries `unauthorized: ['asset_passwords']`, and if it is refused too the original error propagates. Non-auth errors are never retried, and a caller who already skipped `asset_passwords` gets no retry. This applies to `hudu_get_company_context` (`reads.ts`, where the marker sits inside `context`) and to `companies.getContext` via the dispatcher.
 - Company context reads keep only a fixed safe-field projection of asset passwords unless secret reads are permitted (`company-context-policy.ts`).

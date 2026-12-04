@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a32a4983a869986b7cebfb4afef9678a4944c4b608226c858816b8f95447a92e",
+  "pageVersion": "sha256:c4fbe21fc8b110d564c3780012f8a5337c73f325816d87f1b3d9dcda513f75b6",
   "claims": [
     {
       "id": "claim_f0e4f99e33094cefb2c47506b1da36dd",
       "statement": "The hudu_read/write/delete dispatchers assert write policy, secret-read policy and the never-reachable set before any request, then delegate validation, dry-run forcing and confirm handling to the SDK's dispatchOperation with contentFormat markdown.",
       "evidence": [
         {
-          "resource": "repo://src/tools/dispatch.ts#L18-L130",
-          "version": "repo-lines-v1:sha256:0cd88651cba554d3d4aac6376b4f527812fac225de63c4b50c395ccad1130670:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNDI4NzRlYmVkYzkxOWRhYTQ2Yzc2ZWZmMGU1ZDA4Nzk3ZWRlYzM1NzFlMGYxZWZlNmRjNDYxOTAzYWNkMWIzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4YjEyMzcxNzhiYzZmYjA1NGQxMzYyOWRmMDQ5YTlkMmYwYTFlYzgzYTgwYjUyZjZlMTBkYTY0M2U4OGI1MTllIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMThlZDkzZDRlNWY3NWIzZGJjNWRjMWY3MjI5ODUzNTkwZjNhZTY1M2ZjNGQyM2Q5ODAzZTgwNjNhMGRhNzc4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMzUxODcxNWJmMWM4MTUwZGNkZTNkODE4MDIzOWNjMzY4YjE4Yjc2NzczZjI2MWVmZmUxNjlmYjg0MzIyOTFkIn0"
+          "resource": "repo://src/tools/dispatch.ts#L20-L146",
+          "version": "repo-lines-v1:sha256:583ee7249187660ec9bb7556513bb248c0acee88d28fb0839c8aec189782558c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNDI4NzRlYmVkYzkxOWRhYTQ2Yzc2ZWZmMGU1ZDA4Nzk3ZWRlYzM1NzFlMGYxZWZlNmRjNDYxOTAzYWNkMWIzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzM2VkMTljMjQ2ODg2NDhkZTI2ZTAyYTIxOTIzZDE5ODM5ZmM4OWMzN2RkMjNiYjlmYTBjNGQyMWNkY2Q4OTQzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMThlZDkzZDRlNWY3NWIzZGJjNWRjMWY3MjI5ODUzNTkwZjNhZTY1M2ZjNGQyM2Q5ODAzZTgwNjNhMGRhNzc4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMzUxODcxNWJmMWM4MTUwZGNkZTNkODE4MDIzOWNjMzY4YjE4Yjc2NzczZjI2MWVmZmUxNjlmYjg0MzIyOTFkIn0"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "After a real write or delete attempt (dry_run false and the SDK call reached), the dispatcher clears the read client's cache in a finally block, because each effect mode has its own client and cache.",
       "evidence": [
         {
-          "resource": "repo://src/tools/dispatch.ts#L196-L223",
+          "resource": "repo://src/tools/dispatch.ts#L212-L239",
           "version": "repo-lines-v1:sha256:14f37b98d66d98113007f6548cdb4d78a8923172ac508288c9a45b657e66186b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YWNiZDc1MGYxZjNkMDJlNmE4ZDc1OTllZjE3YWFkZDgwNzQyNjVkY2UyNDRiNTk2ZTZhMTE0Mzg2OGE3YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NWEyZThiZDVmODIwYzBiOGYyNTJhMzI3ZGQ2ODFjOWQxOTEwOTFiZmQwNzNlNzBjMGJhOGE0MjdmYjY5N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -31,7 +31,7 @@
           "version": "repo-lines-v1:sha256:1ad9ab38c4fe55bcee83c37dae7b2017727e927e944d1db9c9c1054f10961379:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiODAwMGQxMzA4NWYyZDRjMmY4Yzg5MzQ3ZDUwNzI4ZTY4YWM0YzJmY2Q1OWQyZWQ3YmZhM2U5M2QyMDliOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://src/tools/dispatch.ts#L175-L202",
+          "resource": "repo://src/tools/dispatch.ts#L191-L218",
           "version": "repo-lines-v1:sha256:f77bb5f94143c620508403be7d37d028cf5d80ddc50ef2bbfc1ab5e37954e21c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NzYxOWYxMmQxZWRjYzY5MTNiOTZlNTc5ODM1ODM0NGFhZTM1NTU4YTAwMTBmYTk3ZTU0MjdkYTJlODJiZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5Njc0MGM1MTJlN2Y3ZDZlODRjNzY1NGY0YTNiNTFmZjM4YjQ2MmQ4YTMzNGI0YjNhY2EzYjY3YjdmN2E0MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmODE1YmVlYTNmMmEwNGZmMzQ0MTBmNjAxMWM3OWY1NzBkMWEwMWI4ZGMxOTU2YTY2ZTU0ZWViYTU4NWVkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YzYyZDI5MDFjYWI5OTkzYjQ1OWI3NjY3NDBlMWQ2MjBhNzE4OWRkMjFjNDE1MTkzNWFhMjk4NjgyNzg0MjIifQ"
         }
       ]
@@ -99,10 +99,28 @@
           "version": "repo-lines-v1:sha256:09e000787a664c02d6e75eeb09d11fa98ef75fc00d005d9b5a6196cdce5f1296:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNDQ0YjExNmVmNGY2MjAwMjI1YjNkNThmNGVkMDY4NDhhODZmOWY2MDBkOGI5ZmUzYzQzZTQ3OTJkNjkxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_15931a0a274a4555a22333895151c364",
+      "statement": "If companies.getContext is refused with an auth failure, the read is retried once with asset_passwords skipped; success yields unauthorized: ['asset_passwords'], a second refusal propagates the error, and non-auth errors are never retried.",
+      "evidence": [
+        {
+          "resource": "repo://src/tools/company-context-fallback.ts#L13-L25",
+          "version": "repo-lines-v1:sha256:c795429cb426e8b0cc4c4c90563f17cca6f8e9dce73fd5067674909c1ad9e6de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZWRjNTFjMzdkN2NjNjljNTA1YTA3YjRmYjA1NTJhOTRkMWJhN2QzMjM2NzJlZjk1N2Y1ZDNmOTFiNDcyMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMGFjMjFkMjNkMzhkYjE4ZGE5YmNiYmI0YjYyMWFhMzQ0ZWJmZTQwNWNmNTVkNDg4NWEzZjhiOTQxMjUyZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/tools/dispatch.ts#L139-L148",
+          "version": "repo-lines-v1:sha256:2b91f024dd0c3a0948e6a363e59ecde6cd214ca2d05f88513725dd8402105483:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZTdjZGEzZjI5MTY5OGFhYWU3OGExZDI2MTA5MzcwZjFmN2Q3MmFmMzYyNzhhNjNkM2VmZmViNzc5MzUzYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ODVhMjI1OTgyMDI2NGZjZjVmYjE1YTg5Y2NlZjdjZjBiM2YwNjI2ZTdkNmEzMDVhMWEyMzdhZTE1MGVjNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjZWZjOWVhY2YzNDUyYzY1OWExNTdjNzU4Y2JhMDQyYzg4NjFkMWE1NmVmMjg5OGRlNTJiN2ZiMWZjMDBkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZTFjMDFkMWY1N2IxZTM1ZDE0OThkNTQwMjg1NzRjNjc5ZGRlZTcwYzg2ODJhYWE2OWNiYmY4MzZjZDhiZTcifQ"
+        },
+        {
+          "resource": "repo://src/tools/reads.ts#L123-L135",
+          "version": "repo-lines-v1:sha256:1a306c43cc00aea963beca0f8af0bca136c9ccdd2ff71857e1df52698799a939:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNWM0Y2NjZmVjYjY4Nzg4MjZlNmJiZDcwNjc1NzdiZWE4ODU0MzA0M2ZhZWNhNTFhZTJhNWMxOTZiZWMwN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMmI4OGRjMGI0NGJmMmI5Y2QzOTZhOGQ5NWViNDBkZjcyZjc1MWIyYjFjM2IyNDZlZjkzNmIwM2RkNjM4NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNjRkZTczZWI3N2QyZTI0YzZhMGM5MWIxZGJiYWQ5NDZhNWM3MDM1MmFlMGM1ZDMzY2M3YTRhMTMxZTdmMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMDMzNDIwZDdkZDAwZGRiZTc0ZjAwM2Q3YmNiNWUzYzM1ZjJjMDAzOGMwOTA2M2VlMTIwZTk0ZTMyZWY0ZjAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:09:40.208Z"
+    "at": "2026-12-04T16:20:43.367Z"
   }
 }
