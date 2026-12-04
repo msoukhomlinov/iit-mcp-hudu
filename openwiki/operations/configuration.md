@@ -5,7 +5,7 @@ description: Every environment variable the server reads, its default and bounds
 tags: [configuration, environment, doctor, validation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T00:09:40.208Z
+    at: 2026-12-04T16:20:43.367Z
 sources:
   - id: openwiki-source-2b68006c6421e01c95988dcc
     resource: repo://src/config.ts
@@ -13,7 +13,7 @@ sources:
     resource: repo://src/doctor.ts
   - id: openwiki-source-d4189bbeecb62806cb297b5a
     resource: repo://src/main.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:09:40.208Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T16:20:43.367Z" }
 ---
 
 # Configuration and environment variables
@@ -35,6 +35,7 @@ Configuration is environment-only. `loadConfig` (`src/config.ts`) parses `proces
 | `HUDU_WRITE_ALLOW` | comma list | Read only under `allow_list`. |
 | `HUDU_READ_ONLY` | `true` \| `false` | `true` forces policy `deny` and an empty allow list (`applyReadOnly`). |
 | `HUDU_SECRET_READS` | `deny` \| `allow`, default `deny` | Gates the credential-bearing resources; see [write policy](../security/write-policy.md). |
+| `HUDU_REQUIRE_EXPECTED_UPDATED_AT` | `true` \| `false`, unset means off | `true` refuses a guardable `hudu_write` update with no `opts.expectedUpdatedAt`; behaviour on [write policy](../security/write-policy.md). |
 | `HUDU_SEARCH_RESOURCES` | comma list, optional | Narrows searchable resources. |
 | `HUDU_SEARCH_TIER_POLICY` | `auto` \| `index` \| `vendor` \| `typesense`, optional | Meaning on [search tiers](../search/search-tiers.md). |
 | `HUDU_SEARCH_INDEX_TTL` | positive integer (milliseconds), optional | Body-index TTL; the SDK default applies when unset. |

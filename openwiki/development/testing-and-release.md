@@ -5,7 +5,7 @@ description: Build/test scripts, vitest layout and the MCP session harness, the 
 tags: [testing, ci, docker, release, vitest]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T00:09:40.208Z
+    at: 2026-12-04T16:20:43.367Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -19,7 +19,7 @@ sources:
     resource: repo://test/helpers/mcp-session.ts
   - id: openwiki-source-fbadcd8591b65031efaaedce
     resource: repo://vitest.config.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:09:40.208Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T16:20:43.367Z" }
 ---
 
 # Testing, CI and release
@@ -38,7 +38,9 @@ Vitest (`vitest.config.ts`) runs `test/**/*.test.ts` with globals enabled; cover
 - `test/tools/` covers the tool layer: dispatch, lists, reads, fetch-many, search policy/prose/tier behaviour, read-only mode, read-cache invalidation, result URL and credential handling, and surface-size and drift checks.
 - `test/conformance/` holds placeholder env files and profile JSON for a surface audit, in a normal and a read-only variant.
 
-The shared harness `test/helpers/mcp-session.ts` drives a real MCP session through `serveStdio` with a fake transport, so assertions see protocol-converted schemas and real `tools/call` dispatch. Hudu itself is stubbed at `globalThis.fetch`, and the default stub fails loudly if a test reaches it. Its base config uses stdio, the `all` write policy and a `.invalid` base URL.
+The shared harness `test/helpers/mcp-session.ts` drives a real MCP session through `serveStdio` with a fake transport, so assertions see protocol-converted schemas and real `tools/call` dispatch. Hudu itself is stubbed at `globalThis.fetch`, and the default stub fails loudly if a test reaches it. Its base config uses stdio, the `all` write policy and a `.invalid` base URL, with `HUDU_REQUIRE_EXPECTED_UPDATED_AT` off.
+
+Two focused suites cover recent tool behaviour: `test/tools/revision-guard.test.ts` (refusal of updates without or with a stale `expectedUpdatedAt`, and the server-side read-then-compare for `assets.update`; rules are owned by [write policy](../security/write-policy.md)) and `test/tools/company-context-passwords-optional.test.ts` (a company context degrades to the other sections when the passwords list is refused, still errors when the company read itself is refused or on a 5xx, and is unchanged when passwords answer; behaviour is described in [tool surface](../architecture/tool-surface.md)).
 
 ## CI
 

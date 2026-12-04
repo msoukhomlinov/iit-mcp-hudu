@@ -5,7 +5,7 @@ description: How the deployment gates writes (deny, allow_list, all, with HUDU_R
 tags: [security, policy, writes, secrets]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T00:09:40.208Z
+    at: 2026-12-04T16:20:43.367Z
 sources:
   - id: openwiki-source-2b68006c6421e01c95988dcc
     resource: repo://src/config.ts
@@ -15,9 +15,11 @@ sources:
     resource: repo://src/tools/company-context-policy.ts
   - id: openwiki-source-9a2d17e676ec16ff1706784b
     resource: repo://src/tools/dispatch.ts
+  - id: openwiki-source-a4341df418fbeaa7658b54a5
+    resource: repo://src/tools/revision-guard.ts
   - id: openwiki-source-85648816930dc890fba8082d
     resource: repo://src/tools/server.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:09:40.208Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-04T16:20:43.367Z" }
 ---
 
 # Write policy, read-only mode and secret reads
@@ -65,9 +67,19 @@ Credentials can also arrive indirectly. `redactCompanyContextCredentials` (`src/
 
 All refusals throw `PolicyDeniedError` (SDK `POLICY_DENIED` vocabulary) with `retryable: false` and a suggested action not to retry, rather than `CONFIG_ERROR`, because the policy is fixed for the process lifetime and no argument can satisfy it.
 
-Gate order in the `hudu_read`/`hudu_write`/`hudu_delete` handler (`src/tools/dispatch.ts`): write policy, secret-read policy, never-reachable, then search-policy input rewriting, then the SDK `dispatchOperation`. A refusal issues no Hudu request, so the SDK audit hook never sees it; each refusal is logged with `log.warn` carrying the operation key (and effect/policy) but never the input bag, since it can contain a credential or name the record being read.
+Gate order in the `hudu_read`/`hudu_write`/`hudu_delete` handler (`src/tools/dispatch.ts`): write policy, secret-read policy, never-reachable, then search-policy input rewriting, then (write mode only) the revision guard above, then the SDK `dispatchOperation`. A refusal issues no Hudu request, so the SDK audit hook never sees it; each refusal is logged with `log.warn` carrying the operation key (and effect/policy) but never the input bag, since it can contain a credential or name the record being read.
 
 The read-client cache clear that follows a real write or delete attempt is described in the [tool surface](../architecture/tool-surface.md#dispatcher-flow).
+
+## Stale-record revision guard
+
+Separate from the allow/deny policy, `src/tools/revision-guard.ts` protects `hudu_write` updates against overwriting a concurrent edit. The SDK offers `opts.expectedUpdatedAt` on most updates (it reads the record, compares `updated_at` and throws `STALE_OBJECT` before the write) but leaves it opt-in. The dispatcher runs the guard only in write mode, after input rewriting and before the SDK call, so a refusal sends nothing to Hudu.
+
+- **Required mode.** With `HUDU_REQUIRE_EXPECTED_UPDATED_AT=true` (see [configuration](../operations/configuration.md)), a guardable update whose `opts.expectedUpdatedAt` is missing or an empty string is refused with `EXPECTED_UPDATED_AT_REQUIRED` (`retryable: false`), dry runs included. An operation is guardable if its SDK input schema has an `expectedUpdatedAt` option field, or it is `assets.update`. Unguardable operations are unaffected.
+- **`assets.update`.** The SDK writer cannot guard it, so the server reads the asset itself, compares `updated_at` to the supplied value and throws `StaleObjectError` on mismatch, then strips the field before the SDK sees the call. It clears the read cache first so a cached copy cannot hide the concurrent edit, and refuses if the current record has no `updated_at` or if the supplied value is not a non-empty string. This runs whenever the field is sent, whether or not the flag is set.
+- **Not covered.** Creates, archive/unarchive and other non-update writes have no prior revision to compare.
+
+Tests: `test/tools/revision-guard.test.ts`.
 
 ## Policy-aware catalog
 
